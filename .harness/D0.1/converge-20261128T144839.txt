@@ -1,0 +1,22 @@
+node-converge D0.1 — 2026-11-28T14:48:29
+ 1 claims-work    PASS  1/1 rows active
+ 2 eligibility    PASS  eligible
+ 3 proofs         SKIP  no green rows yet; proofs are checked when a row flips green
+ 4 secrets        PASS  no credentials found
+ 5 lint           FAIL  `python -m ruff check .` exited 1
+                      20 | | import tomllib
+                      21 | | from pathlib import Path
+                      22 | | 
+                      23 | | ROOT = Path(__file__).resolve().parents[1]
+                         | |_^ I001
+                      24 |   REPORTS = ROOT / "reports"
+                      25 |   OUT_MD = REPORTS / "case_study.md"
+                         |
+                         = help: Organize imports
+                      
+                      Found 2 errors.
+                      [*] 2 fixable with the `--fix` option.
+ 6 tests          PASS  python harness/due_tests.py -q
+ 7 changed-tests  SKIP  not a git repository
+ 8 records        PASS  records complete
+RESULT: FAIL (1 failing gate)

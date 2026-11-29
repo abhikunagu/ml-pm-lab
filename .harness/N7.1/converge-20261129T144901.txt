@@ -1,0 +1,20 @@
+node-converge N7.1 — 2026-11-29T14:47:47
+ 1 claims-work    PASS  1/1 rows active
+ 2 eligibility    PASS  eligible
+ 3 proofs         PASS  1 green rows, every dimension proven
+ 4 secrets        PASS  no credentials found
+ 5 lint           FAIL  `python -m ruff check .` exited 1
+                      render_diagram.py:47:141: E501 Line too long (147 > 140)
+                         |
+                      45 |             ok = r.returncode == 0
+                      46 |             failed += not ok
+                      47 |             print(f"{name}: {'docs/img/' + name + '.png' if ok else 'FAILED ' + (re.findall(r'Parse error.*', r.stderr) or [r.stderr[-300:]])[0]}")
+                         |                                                                                                                                             ^^^^^^^ E501
+                      48 |     return 1 if failed else 0
+                         |
+                      
+                      Found 1 error.
+ 6 tests          PASS  python harness/due_tests.py -q
+ 7 changed-tests  SKIP  not a git repository
+ 8 records        PASS  records complete
+RESULT: FAIL (1 failing gate)

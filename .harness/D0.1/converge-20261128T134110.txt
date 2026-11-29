@@ -1,0 +1,14 @@
+node-converge D0.1 — 2026-11-28T13:41:09
+ 1 claims-work    PASS  1/1 rows active
+ 2 eligibility    PASS  eligible
+ 3 proofs         SKIP  no green rows yet; proofs are checked when a row flips green
+ 4 secrets        PASS  no credentials found
+ 5 lint           FAIL  `.venv/bin/ruff check .` exited 1
+                      '.venv' is not recognized as an internal or external command,
+                      operable program or batch file.
+ 6 tests          FAIL  `python3 harness/due_tests.py -q` exited 1
+                      'python3' is not recognized as an internal or external command,
+                      operable program or batch file.
+ 7 changed-tests  SKIP  not a git repository
+ 8 records        PASS  records complete
+RESULT: FAIL (2 failing gates)

@@ -1,0 +1,6 @@
+# N4.2 run state
+
+**Now:** green
+
+## History
+- 2026-11-29: node_converge PASS; rows green with proofs.

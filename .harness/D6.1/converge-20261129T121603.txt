@@ -1,0 +1,22 @@
+node-converge D6.1 — 2026-11-29T12:15:16
+ 1 claims-work    PASS  1/1 rows active
+ 2 eligibility    PASS  eligible
+ 3 proofs         PASS  1 green rows, every dimension proven
+ 4 secrets        PASS  no credentials found
+ 5 lint           PASS  python -m ruff check .
+ 6 tests          FAIL  `python harness/due_tests.py -q` exited 1
+                      
+                      tests/test_labels.py::test_churn_share_by_window
+                        C:\Users\saiab\projects\ml-pm-lab-main\src\labels.py:22: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+                          & (purchases["date"] >= as_of - pd.Timedelta(days=180))
+                      
+                      tests/test_labels.py::test_churn_share_by_window
+                      tests/test_labels.py::test_churn_share_by_window
+                        C:\Users\saiab\projects\ml-pm-lab-main\src\labels.py:31: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+                          future_end = as_of + pd.Timedelta(days=window)
+                      
+                      -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+                      1 failed, 38 passed, 4 warnings in 4.99s
+ 7 changed-tests  SKIP  not a git repository
+ 8 records        PASS  records complete
+RESULT: FAIL (1 failing gate)

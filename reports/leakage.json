@@ -1,0 +1,19 @@
+{
+  "test_auc_clean": 0.7285274930511105,
+  "test_auc_with_leaky_feature": 0.8619209624102345,
+  "auc_difference": 0.133393469359124,
+  "leaky_feature": "whole_dataset_order_count",
+  "leaky_feature_saved_to_production_tables": false,
+  "production_features": [
+    "recency_days",
+    "n_orders",
+    "total_revenue",
+    "n_returns",
+    "is_uk",
+    "n_items",
+    "avg_order_value",
+    "n_unique_products",
+    "n_active_days",
+    "customer_tenure_days"
+  ]
+}

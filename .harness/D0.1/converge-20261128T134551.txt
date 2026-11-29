@@ -1,0 +1,14 @@
+node-converge D0.1 — 2026-11-28T13:45:46
+ 1 claims-work    PASS  1/1 rows active
+ 2 eligibility    PASS  eligible
+ 3 proofs         SKIP  no green rows yet; proofs are checked when a row flips green
+ 4 secrets        PASS  no credentials found
+ 5 lint           PASS  python -m ruff check .
+ 6 tests          FAIL  `python harness/due_tests.py -q` exited 4
+                      ImportError while loading conftest 'C:\Users\saiab\projects\ml-pm-lab-main\tests\conftest.py'.
+                      tests\conftest.py:4: in <module>
+                          import pandas as pd
+                      E   ModuleNotFoundError: No module named 'pandas'
+ 7 changed-tests  SKIP  not a git repository
+ 8 records        PASS  records complete
+RESULT: FAIL (1 failing gate)

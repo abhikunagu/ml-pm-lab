@@ -1,0 +1,14 @@
+{
+  "mae_model": 319.03390460732834,
+  "mae_baseline": 365.944673335324,
+  "mae_zero": 425.4913618990744,
+  "model_total": 824180.468363941,
+  "baseline_total": 1589296.28,
+  "actual_total": 1424970.571,
+  "model_total_error": -0.4216157967490116,
+  "baseline_total_error": 0.11531866857059467,
+  "share_accounts_zero_actual": 0.5771872200656912,
+  "finance_source": "baseline",
+  "pass_mark": 0.15,
+  "test_accounts": 3349
+}

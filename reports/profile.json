@@ -1,0 +1,11 @@
+{
+    "rows": 1044848,
+    "customers": 5942,
+    "share_missing_customer_id": 0.22518777850941,
+    "share_cancelled_rows": 0.018342380901336844,
+    "date_min": "2009-12-01",
+    "date_max": "2011-12-09",
+    "countries": 43,
+    "cancelled_rows": 19165,
+    "missing_customer_id_rows": 235287
+}

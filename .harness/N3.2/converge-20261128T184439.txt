@@ -1,0 +1,22 @@
+node-converge N3.2 — 2026-11-28T18:43:31
+ 1 claims-work    PASS  1/1 rows active
+ 2 eligibility    PASS  eligible
+ 3 proofs         PASS  1 green rows, every dimension proven
+ 4 secrets        PASS  no credentials found
+ 5 lint           FAIL  `python -m ruff check .` exited 1
+                      14 | | from features import FEATURES
+                      15 | | 
+                      16 | | 
+                      17 | | # Deliberately leaky feature: uses transactions from the entire dataset,
+                         | |_^ I001
+                      18 |   # including transactions after the prediction cutoff.
+                      19 |   LEAKY = "whole_dataset_order_count"
+                         |
+                         = help: Organize imports
+                      
+                      Found 1 error.
+                      [*] 1 fixable with the `--fix` option.
+ 6 tests          PASS  python harness/due_tests.py -q
+ 7 changed-tests  SKIP  not a git repository
+ 8 records        PASS  records complete
+RESULT: FAIL (1 failing gate)

@@ -1,0 +1,7 @@
+{
+  "metric_D6": "total_error",
+  "pass_mark_D6": 0.15,
+  "model_total_error": -0.4216157967490116,
+  "baseline_total_error": 0.11531866857059467,
+  "source": "baseline"
+}

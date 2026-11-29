@@ -1,0 +1,10 @@
+node-converge N2.1 — 2026-11-28T17:31:30
+ 1 claims-work    PASS  1/1 rows active
+ 2 eligibility    PASS  eligible
+ 3 proofs         PASS  1 green rows, every dimension proven
+ 4 secrets        PASS  no credentials found
+ 5 lint           PASS  python -m ruff check .
+ 6 tests          PASS  python harness/due_tests.py -q
+ 7 changed-tests  SKIP  not a git repository
+ 8 records        PASS  records complete
+RESULT: PASS (0 failing gates)

@@ -1,0 +1,22 @@
+node-converge N3.1 — 2026-11-28T18:25:54
+ 1 claims-work    PASS  2/2 rows active
+ 2 eligibility    PASS  eligible
+ 3 proofs         PASS  2 green rows, every dimension proven
+ 4 secrets        PASS  no credentials found
+ 5 lint           FAIL  `python -m ruff check .` exited 1
+                       8 | | from config import TEST_TABLE, TRAIN_TABLE, decision
+                       9 | | 
+                      10 | | 
+                      11 | | FEATURES = [
+                         | |_^ I001
+                      12 |       "recency_days",
+                      13 |       "n_orders",
+                         |
+                         = help: Organize imports
+                      
+                      Found 1 error.
+                      [*] 1 fixable with the `--fix` option.
+ 6 tests          PASS  python harness/due_tests.py -q
+ 7 changed-tests  SKIP  not a git repository
+ 8 records        PASS  records complete
+RESULT: FAIL (1 failing gate)

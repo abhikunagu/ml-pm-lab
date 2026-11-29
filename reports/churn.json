@@ -1,0 +1,29 @@
+{
+  "auc_train": 0.784709,
+  "auc_test": 0.7491,
+  "auc_recency_score": 0.689547,
+  "test_churners": 1933,
+  "test_accounts": 3349,
+  "rule": {
+    "precision": 0.695076,
+    "recall": 0.759441,
+    "flagged": 2112
+  },
+  "thresholds": {
+    "0.3": {
+      "precision": 0.692587,
+      "recall": 0.889291,
+      "flagged": 2482
+    },
+    "0.5": {
+      "precision": 0.744747,
+      "recall": 0.623383,
+      "flagged": 1618
+    },
+    "0.7": {
+      "precision": 0.854406,
+      "recall": 0.115365,
+      "flagged": 261
+    }
+  }
+}

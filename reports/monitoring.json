@@ -1,0 +1,53 @@
+{
+  "pass_mark_D6": 0.15,
+  "months": [
+    {
+      "cutoff": "2011-04-01",
+      "accounts": 3304,
+      "churn_rate": 0.5605326876513317,
+      "churn_auc": 0.7438297291588574,
+      "revenue_error_model": -0.45093426692889615,
+      "revenue_error_baseline": 0.09761467536332001
+    },
+    {
+      "cutoff": "2011-05-01",
+      "accounts": 3049,
+      "churn_rate": 0.5208265004919646,
+      "churn_auc": 0.7494743688547061,
+      "revenue_error_model": -0.5466539900881611,
+      "revenue_error_baseline": -0.03543445014755999
+    },
+    {
+      "cutoff": "2011-06-01",
+      "accounts": 2659,
+      "churn_rate": 0.4994358781496803,
+      "churn_auc": 0.7461373480397925,
+      "revenue_error_model": -0.6026557055876839,
+      "revenue_error_baseline": 0.09932943286883406
+    },
+    {
+      "cutoff": "2011-07-01",
+      "accounts": 2724,
+      "churn_rate": 0.48274596182085167,
+      "churn_auc": 0.754656243000591,
+      "revenue_error_model": -0.6187257621805672,
+      "revenue_error_baseline": 0.026976425908778988
+    },
+    {
+      "cutoff": "2011-08-01",
+      "accounts": 2771,
+      "churn_rate": 0.44171779141104295,
+      "churn_auc": 0.750265113586913,
+      "revenue_error_model": -0.6734131201338006,
+      "revenue_error_baseline": -0.053443204198864745
+    },
+    {
+      "cutoff": "2011-09-01",
+      "accounts": 2772,
+      "churn_rate": 0.39285714285714285,
+      "churn_auc": 0.7346742965767434,
+      "revenue_error_model": -0.7187080280344903,
+      "revenue_error_baseline": -0.24059085333465394
+    }
+  ]
+}

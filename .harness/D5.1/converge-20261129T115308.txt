@@ -1,0 +1,22 @@
+node-converge D5.1 — 2026-11-29T11:52:20
+ 1 claims-work    PASS  1/1 rows active
+ 2 eligibility    PASS  eligible
+ 3 proofs         SKIP  no green rows yet; proofs are checked when a row flips green
+ 4 secrets        PASS  no credentials found
+ 5 lint           FAIL  `python -m ruff check .` exited 1
+                       8 | | from sklearn.metrics import roc_auc_score
+                       9 | | from config import PROCESSED_DIR, REPORTS_DIR, decision
+                      10 | | 
+                      11 | | RANKING_METHODS = (
+                         | |_^ I001
+                      12 |       "probability",
+                      13 |       "revenue_at_risk",
+                         |
+                         = help: Organize imports
+                      
+                      Found 1 error.
+                      [*] 1 fixable with the `--fix` option.
+ 6 tests          PASS  python harness/due_tests.py -q
+ 7 changed-tests  SKIP  not a git repository
+ 8 records        FAIL  changelog.md has no [D5.1] entry
+RESULT: FAIL (2 failing gates)

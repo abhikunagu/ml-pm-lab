@@ -1,0 +1,58 @@
+# Product decisions: the PM and the class make these; the code reads them.
+# Each [Dn] table is one decision node in docs/graph/graph.md. A value of "TBD" means
+# the decision is still open: the scripts that depend on it stop, and the node's
+# test stays red, so node_start.py says NO-GO for every build node downstream.
+# Full reasoning for each one lives in docs/decisions.md under the same number.
+
+
+[D0]
+question = "What would you build first to fill the 200 calls?"
+choice = "rule_baseline_first"
+calls_per_month = 200
+success_measure = "churner_revenue_covered"
+rationale = "Establish a rule-based baseline before machine learning and measure churner revenue covered by the 200 monthly calls."
+decided_by = "class vote 2026-11-28 (Owner decision)"
+
+[D1]
+question = "23% of rows have no customer ID. What should we do?"
+choice = "drop"
+rationale = "Retain anonymous transactions in the raw dataset, but exclude transactions without customer IDs from customer-level churn modelling because their identity cannot be reliably established. Never guess missing customer IDs."
+decided_by = "class vote 2026-11-28 (Owner decision)"
+
+[D2]
+question = "Which window should define churn?"
+choice = 90
+rationale = "Choose a 90-day inactivity window as a practical balance between early customer intervention and avoiding overly aggressive churn classification. The N2.1 report shows churn shares of 79.10%, 66.68%, 57.72%, and 45.33% at 30, 60, 90, and 180 days respectively, across 3,349 active customers."
+decided_by = "class vote 2026-11-28 (Owner decision)"
+
+[D3]
+question = "The model now scores 0.89 instead of 0.75. Ship it?"
+choice = "reject_leaky_feature"
+rationale = "Reject the leaky feature and do not ship based only on the reported 0.89 score. The N3.2 experiment showed that using future transaction information increased AUC from 0.7285 to 0.8619. Keep production features limited to information available at prediction time, then validate against the rule-based baseline and the business success measure before deployment."
+decided_by = "class vote 2026-11-29 (Owner decision)"
+
+[D4]
+question = "Customer Success can make 200 calls. Which matters more?"
+choice = "precision_at_200"
+rationale = "Prioritize precision at a fixed capacity of 200 monthly calls. The N4.1 model achieved 0.7447 precision at threshold 0.5, compared with 0.6951 for the 60-day rule. Since call capacity is limited, prioritize customers with the highest predicted churn probability. The trade-off is lower recall and potentially missing genuine churners. Revisit this decision if the business can increase call capacity or evidence shows that missed churners create greater revenue loss."
+decided_by = "class vote 2026-11-29 (Owner decision)"
+
+[D5]
+question = "Which list should Customer Success call?"
+choice = "probability"
+rationale = "Select the probability-ranked top 200 customers because Customer Success has a fixed monthly capacity of 200 calls and the highest precision (85%). This is consistent with the precision-first D4 decision. The trade-off is lower churner historical revenue coverage (12.72%) than revenue_at_risk (29.26%). Revisit if revenue coverage becomes the primary objective or call capacity changes."
+decided_by = "class vote 2026-11-29 (Owner decision)"
+
+[D6]
+question = "Finance wants next quarter's revenue. Which metric decides?"
+choice = "total_error"
+pass_mark = 0.15
+rationale = "Finance needs an accurate aggregate next-quarter revenue forecast. Total forecast error is the deciding metric because it measures the difference between predicted and actual total revenue. The 15% pass mark is supported by N5.1: the repeat-last-90-days baseline achieved 11.53% absolute total error, while the ML model had 42.16% error. Although the model achieved lower MAE, it does not meet Finance's aggregate forecast tolerance."
+decided_by = "class vote 2026-11-29 (Owner decision)"
+
+[D7]
+question = "Monitoring shows drift. What do you do now?"
+choice = "keep_churn_switch_revenue_to_baseline_and_retrain"
+alert_total_error = 0.15
+rationale = "Keep the churn model operational because its AUC remained above 0.70 across all six monitoring months. Switch revenue forecasting to the repeat-90-day baseline because the ML model consistently underforecast and reached -71.87% total error in September. The baseline also breached the 15% threshold in September at -24.06%, so monitor it and assign the model owner to investigate and retrain the revenue model. Require validation against the baseline and owner approval before deploying a replacement."
+decided_by = "class vote 2026-11-29 (Owner decision 2026-11-29)"

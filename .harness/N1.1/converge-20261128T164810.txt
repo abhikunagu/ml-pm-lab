@@ -1,0 +1,22 @@
+node-converge N1.1 — 2026-11-28T16:47:10
+ 1 claims-work    PASS  2/2 rows active
+ 2 eligibility    PASS  eligible
+ 3 proofs         SKIP  no green rows yet; proofs are checked when a row flips green
+ 4 secrets        PASS  no credentials found
+ 5 lint           FAIL  `python -m ruff check .` exited 1
+                      config.py:34:1: F821 Undefined name `OA`
+                         |
+                      32 |     with path.open("rb") as f:
+                      33 |         return tomllib.load(f)
+                      34 | OA
+                         | ^^ F821
+                      35 | 
+                      36 | def decision(node: str, key: str = "choice", path: Path = DECISIONS_FILE):
+                         |
+                      
+                      Found 2 errors.
+                      [*] 1 fixable with the `--fix` option.
+ 6 tests          PASS  python harness/due_tests.py -q
+ 7 changed-tests  SKIP  not a git repository
+ 8 records        FAIL  changelog.md has no [N1.1] entry
+RESULT: FAIL (2 failing gates)
