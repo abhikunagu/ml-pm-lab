@@ -1,10 +1,3 @@
-
-
-
-
-
-
-
 Changelog
 All notable project milestones and deliverables are recorded below in
 completion order.
